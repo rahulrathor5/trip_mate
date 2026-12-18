@@ -64,7 +64,7 @@ def flight_agent(state:TravelState):
     }
 
 def hotel_agent(state:TravelState):
-    query=f"best hotels for {state["user_query"]}"
+    query=f"best hotels for {state['user_query']}"
     hotel_results=tavily_search(query)
     return{
         "hotel_results":hotel_results,
@@ -79,11 +79,11 @@ def itineray_agent(state:TravelState):
     prompt=f""" 
   you are a travel booking agent
   user_query:
-  {state["user_query"]}
+  {state['user_query']}
   flight_result:
-  {state["flight_results"]}
+  {state['flight_results']}
   hotel_results
-  {state["hotel_results"]}
+  {state['hotel_results']}
   make a itinerary practical budget-aware and easy to follow
 """
     response=llm.invoke(prompt
